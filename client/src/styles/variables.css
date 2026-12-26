@@ -1,19 +1,22 @@
 :root {
-  /* Brand Palette inspired by greengloballandscape.in */
-  --color-primary: #1b5e3a;
-  --color-primary-dark: #124228;
-  --color-primary-light: #2e7d50;
-  --color-accent: #61ce70;
-  --color-warm: #eb7d00;
-  --color-warm-dark: #c56900;
+  /* Luxury Botanical & Architectural Palette */
+  --color-primary: #0f4c2e;
+  --color-primary-dark: #092e1b;
+  --color-primary-light: #1f6e46;
+  --color-accent: #74d16c;
+  --color-gold: #c89b3c;
+  --color-gold-soft: rgba(200, 155, 60, 0.14);
+  --color-warm: #d97706;
+  --color-warm-dark: #b45309;
 
   /* Neutrals */
-  --color-dark: #161c1e;
-  --color-charcoal: #2c3437;
-  --color-text: #4a5256;
-  --color-muted: #7a7a7a;
-  --color-border: #e6ebe8;
-  --color-surface: #f6f9f7;
+  --color-dark: #101915;
+  --color-charcoal: #24302a;
+  --color-text: #46544d;
+  --color-muted: #6e7d75;
+  --color-border: rgba(16, 25, 21, 0.09);
+  --color-surface: #f7f6f1;
+  --color-surface-tint: #eef3ee;
   --color-white: #ffffff;
 
   /* Typography */
@@ -21,12 +24,12 @@
   --font-body: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
 
   /* Layout */
-  --container-max: 1180px;
-  --radius-sm: 6px;
-  --radius-md: 12px;
-  --radius-lg: 20px;
-  --shadow-sm: 0 2px 10px rgba(22, 28, 30, 0.06);
-  --shadow-md: 0 10px 30px rgba(22, 28, 30, 0.09);
-  --shadow-lg: 0 20px 50px rgba(22, 28, 30, 0.14);
-  --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  --container-max: 1200px;
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --shadow-sm: 0 4px 16px rgba(16, 25, 21, 0.05);
+  --shadow-md: 0 14px 36px rgba(16, 25, 21, 0.09);
+  --shadow-lg: 0 24px 60px rgba(16, 25, 21, 0.15);
+  --transition: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }

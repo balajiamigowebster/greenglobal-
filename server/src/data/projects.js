@@ -1,5 +1,16 @@
 const projects = [
   {
+    id: 316,
+    title: 'Enchanted Evening Stepping-Stone Trail with Fairy & Bollard Lights',
+    category: 'Pathways & Lighting',
+    location: 'Sarjapur Road, Bangalore',
+    area: '4,800 sq.ft',
+    year: '2026',
+    image: '/images/gallery/fairy_stepping_stones.jpg',
+    summary:
+      'Circular natural stone stepping path winding through lush evening-blooming flower beds, warm ground spotlights, bollard lamps, and twinkling fairy lights.',
+  },
+  {
     id: 301,
     title: 'White-Pebble Lotus Mandala & Buddha Meditation Courtyard',
     category: 'Zen & Pebble Gardens',

@@ -90,6 +90,7 @@ export default function Footer() {
           <div className="footer-bottom-links">
             <Link to="/products">Shop</Link>
             <Link to="/services">Services</Link>
+            <Link to="/blog">Blog</Link>
             <Link to="/contact">Contact</Link>
           </div>
         </div>

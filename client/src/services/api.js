@@ -3,6 +3,7 @@ const API_BASE = import.meta.env.VITE_API_URL || '/api';
 let staticProductsCache = null;
 let staticServicesCache = null;
 let staticProjectsCache = null;
+let staticBlogsCache = null;
 
 async function requestApi(endpoint, options = {}) {
   const response = await fetch(`${API_BASE}${endpoint}`, {
@@ -47,6 +48,14 @@ async function loadStaticProjects() {
     staticProjectsCache = await res.json();
   }
   return staticProjectsCache;
+}
+
+async function loadStaticBlogs() {
+  if (!staticBlogsCache) {
+    const res = await fetch('/data/blogs.json');
+    staticBlogsCache = await res.json();
+  }
+  return staticBlogsCache;
 }
 
 function queryLocalProducts(allProducts, params = {}) {
@@ -189,6 +198,45 @@ export const api = {
           : all;
       const categories = ['All', ...new Set(all.map((p) => p.category))];
       return { success: true, count: filtered.length, categories, data: filtered };
+    }
+  },
+
+  getBlogs: async (params = {}) => {
+    const query = new URLSearchParams(params).toString();
+    try {
+      return await requestApi(`/blogs${query ? `?${query}` : ''}`);
+    } catch {
+      const all = await loadStaticBlogs();
+      let result = [...all];
+      if (params.category && params.category !== 'All') {
+        result = result.filter(
+          (b) => b.category.toLowerCase() === params.category.toLowerCase()
+        );
+      }
+      if (params.search) {
+        const q = params.search.toLowerCase().trim();
+        result = result.filter(
+          (b) =>
+            b.title.toLowerCase().includes(q) ||
+            b.excerpt.toLowerCase().includes(q) ||
+            b.locationTag.toLowerCase().includes(q) ||
+            b.areasCovered.some((a) => a.toLowerCase().includes(q))
+        );
+      }
+      const categories = ['All', ...new Set(all.map((b) => b.category))];
+      return { success: true, count: result.length, categories, data: result };
+    }
+  },
+
+  getBlog: async (slug) => {
+    try {
+      return await requestApi(`/blogs/${slug}`);
+    } catch {
+      const all = await loadStaticBlogs();
+      const found = all.find((b) => b.slug === slug);
+      if (!found) throw new Error('Blog article not found');
+      const related = all.filter((b) => b.slug !== slug).slice(0, 3);
+      return { success: true, data: found, related };
     }
   },
 

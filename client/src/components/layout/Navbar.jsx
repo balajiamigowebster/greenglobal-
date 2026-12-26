@@ -46,7 +46,7 @@ export default function Navbar() {
             </a>
           </div>
           <div className="top-bar-note">
-            Serving Chennai &amp; Beyond &bull; Established 2021
+            Karmelaram &amp; Sarjapur Road, Bangalore &bull; Chennai &bull; Est. 2021
           </div>
         </div>
       </div>
@@ -103,6 +103,11 @@ export default function Navbar() {
             <li>
               <NavLink to="/garden-projects" onClick={closeAll}>
                 Garden Projects
+              </NavLink>
+            </li>
+            <li>
+              <NavLink to="/blog" onClick={closeAll}>
+                Blog
               </NavLink>
             </li>
             <li>

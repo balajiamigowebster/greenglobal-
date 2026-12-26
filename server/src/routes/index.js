@@ -4,6 +4,7 @@ const serviceRoutes = require('./serviceRoutes');
 const projectRoutes = require('./projectRoutes');
 const orderRoutes = require('./orderRoutes');
 const contactRoutes = require('./contactRoutes');
+const blogRoutes = require('./blogRoutes');
 
 const router = express.Router();
 
@@ -20,5 +21,6 @@ router.use('/services', serviceRoutes);
 router.use('/projects', projectRoutes);
 router.use('/orders', orderRoutes);
 router.use('/contact', contactRoutes);
+router.use('/blogs', blogRoutes);
 
 module.exports = router;

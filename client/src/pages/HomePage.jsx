@@ -6,6 +6,7 @@ import {
   Droplets,
   Home as HomeIcon,
   Leaf,
+  MapPin,
   Phone,
   Sprout,
   Trees,
@@ -27,16 +28,22 @@ export default function HomePage() {
   const [featuredProducts, setFeaturedProducts] = useState([]);
   const [services, setServices] = useState([]);
   const [pillars, setPillars] = useState([]);
+  const [blogs, setBlogs] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     let mounted = true;
-    Promise.all([api.getProducts({ featured: 'true' }), api.getServices()])
-      .then(([prodRes, svcRes]) => {
+    Promise.all([
+      api.getProducts({ featured: 'true' }),
+      api.getServices(),
+      api.getBlogs(),
+    ])
+      .then(([prodRes, svcRes, blogRes]) => {
         if (!mounted) return;
         setFeaturedProducts(prodRes.data || []);
         setServices(svcRes.data || []);
         setPillars(svcRes.managementPillars || []);
+        setBlogs((blogRes.data || []).slice(0, 3));
       })
       .catch(() => {})
       .finally(() => {
@@ -221,7 +228,57 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Section 5: Consultation CTA */}
+      {/* Section 5: Local SEO Blog Guides (Karmelaram & Sarjapur Road, Bangalore) */}
+      {blogs.length > 0 && (
+        <section className="section">
+          <div className="container">
+            <div className="section-header-row">
+              <div>
+                <span className="section-eyebrow">
+                  <MapPin size={14} /> Karmelaram &bull; Sarjapur Road &bull; Bangalore
+                </span>
+                <h2 className="section-title">Latest Landscaping Guides</h2>
+                <p className="section-subtitle">
+                  Practical terrace gardening, vertical living wall, drip
+                  irrigation, and villa landscaping tips for Bangalore homeowners.
+                </p>
+              </div>
+              <Link to="/blog" className="btn btn-outline">
+                Read All Guides <ArrowRight size={17} />
+              </Link>
+            </div>
+
+            <div className="grid-3">
+              {blogs.map((post) => (
+                <article key={post.id} className="service-card">
+                  <Link to={`/blog/${post.slug}`} className="service-card-img">
+                    <img src={post.image} alt={post.title} loading="lazy" />
+                    <span className="product-category-pill">
+                      {post.category}
+                    </span>
+                  </Link>
+                  <div className="service-card-body">
+                    <div className="project-meta">
+                      <span>
+                        <MapPin size={14} /> {post.locationTag}
+                      </span>
+                    </div>
+                    <Link to={`/blog/${post.slug}`}>
+                      <h3>{post.title}</h3>
+                    </Link>
+                    <p>{post.excerpt}</p>
+                    <Link to={`/blog/${post.slug}`} className="text-link">
+                      Read Guide <ArrowRight size={15} />
+                    </Link>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Section 6: Consultation CTA */}
       <section className="cta-band">
         <div className="container cta-band-inner">
           <div>

@@ -11,7 +11,7 @@ import './HeroSlider.css';
 
 const SLIDES = [
   {
-    image: '/images/hero-banner.jpg',
+    image: '/images/hero-terrace.jpg',
     eyebrow: 'Bespoke Landscape Architecture • Est. 2021',
     title: 'Crafting Lush, Living Sanctuaries For Modern Homes',
     description:
@@ -20,7 +20,7 @@ const SLIDES = [
     secondaryCta: { label: 'Shop 472+ Products', to: '/products' },
   },
   {
-    image: '/images/landscape-feature.jpg',
+    image: '/images/garden-service-1.jpg',
     eyebrow: 'Terrace Gardens • Villa Lawns • Poolside Decks',
     title: 'Timeless Outdoor Spaces Designed To Thrive Year-Round',
     description:

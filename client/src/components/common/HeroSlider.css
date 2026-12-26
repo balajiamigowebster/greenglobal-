@@ -14,6 +14,7 @@
   background-position: center;
   opacity: 0;
   transform: scale(1.05);
+  filter: saturate(1.14) contrast(1.05) brightness(1.02);
   transition: opacity 0.9s ease, transform 7s ease;
 }
 
@@ -26,10 +27,11 @@
   position: absolute;
   inset: 0;
   background: linear-gradient(
-    110deg,
-    rgba(9, 34, 21, 0.92) 0%,
-    rgba(16, 25, 21, 0.72) 52%,
-    rgba(16, 25, 21, 0.32) 100%
+    98deg,
+    rgba(7, 25, 15, 0.86) 0%,
+    rgba(7, 25, 15, 0.62) 40%,
+    rgba(7, 25, 15, 0.16) 72%,
+    rgba(7, 25, 15, 0.04) 100%
   );
 }
 
@@ -71,6 +73,7 @@
   font-weight: 600;
   line-height: 1.15;
   margin-bottom: 20px;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
 }
 
 .hero-content p {

@@ -197,7 +197,7 @@ export default function HomePage() {
         <div className="container split-layout">
           <div className="landscape-visual">
             <img
-              src="/images/landscape-feature.jpg"
+              src="/images/hero-terrace.jpg"
               alt="Landscape at Green Global"
             />
             <div className="landscape-badge-card">

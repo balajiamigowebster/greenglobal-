@@ -167,11 +167,11 @@ select {
 
 .page-hero {
   background: linear-gradient(
-      135deg,
-      rgba(18, 66, 40, 0.88),
-      rgba(22, 28, 30, 0.82)
+      115deg,
+      rgba(9, 34, 21, 0.84),
+      rgba(16, 25, 21, 0.56)
     ),
-    url('/images/hero-banner.jpg') center/cover no-repeat;
+    url('/images/hero-terrace.jpg') center/cover no-repeat;
   color: var(--color-white);
   padding: 84px 0 64px;
 }

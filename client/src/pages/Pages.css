@@ -938,3 +938,27 @@
   color: var(--color-muted);
   margin-bottom: 16px;
 }
+
+@media (max-width: 768px) {
+  .project-immersive-overlay {
+    transform: translateY(0);
+  }
+
+  .toolbar-controls {
+    width: 100%;
+  }
+
+  .search-box,
+  .sort-select {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .blog-cta-box {
+    padding: 22px 20px;
+  }
+
+  .pagination-bar {
+    gap: 12px;
+  }
+}

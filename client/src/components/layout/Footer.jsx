@@ -85,7 +85,15 @@ export default function Footer() {
         <div className="container footer-bottom-inner">
           <p>
             &copy; {new Date().getFullYear()} Green Global Landscape. All rights
-            reserved.
+            reserved. &bull; Designed and developed by{' '}
+            <a
+              href="https://amigowebster.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="footer-credit-link"
+            >
+              amigowebster.com
+            </a>
           </p>
           <div className="footer-bottom-links">
             <Link to="/products">Shop</Link>

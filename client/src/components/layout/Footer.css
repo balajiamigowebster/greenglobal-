@@ -92,6 +92,17 @@
   color: var(--color-white);
 }
 
+.footer-credit-link {
+  color: #f4d896;
+  font-weight: 600;
+  transition: color var(--transition);
+}
+
+.footer-credit-link:hover {
+  color: var(--color-accent);
+  text-decoration: underline;
+}
+
 @media (max-width: 900px) {
   .footer-grid {
     grid-template-columns: repeat(2, 1fr);

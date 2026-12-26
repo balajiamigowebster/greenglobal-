@@ -13,6 +13,7 @@
   font-size: 0.9rem;
   font-weight: 600;
   box-shadow: 0 8px 24px rgba(37, 211, 102, 0.38);
+  animation: pulseRing 2.8s infinite;
   transition: transform var(--transition), box-shadow var(--transition),
     background-color var(--transition);
 }

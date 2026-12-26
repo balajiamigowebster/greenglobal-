@@ -24,9 +24,9 @@
 }
 
 .specialty-tile:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-sm);
-  border-color: rgba(15, 76, 46, 0.35);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: rgba(200, 155, 60, 0.55);
 }
 
 .specialty-icon {
@@ -38,6 +38,14 @@
   color: var(--color-primary);
   display: grid;
   place-items: center;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.3s ease, color 0.3s ease;
+}
+
+.specialty-tile:hover .specialty-icon {
+  background-color: var(--color-primary);
+  color: #f4d896;
+  transform: rotate(-8deg) scale(1.1);
 }
 
 .specialty-tile strong {
@@ -273,18 +281,37 @@
 }
 
 .pillar-card {
+  position: relative;
+  overflow: hidden;
   background-color: var(--color-white);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-  padding: 26px 22px;
-  transition: transform var(--transition), box-shadow var(--transition),
-    border-color var(--transition);
+  padding: 28px 22px;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.pillar-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-gold));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .pillar-card:hover {
-  transform: translateY(-5px);
+  transform: translateY(-7px);
   box-shadow: var(--shadow-md);
   border-color: rgba(200, 155, 60, 0.5);
+}
+
+.pillar-card:hover::before {
+  transform: scaleX(1);
 }
 
 .pillar-top-row {
@@ -302,6 +329,13 @@
   color: var(--color-primary);
   display: grid;
   place-items: center;
+  transition: transform 0.35s ease, background-color 0.35s ease, color 0.35s ease;
+}
+
+.pillar-card:hover .pillar-icon {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  transform: scale(1.1) rotate(5deg);
 }
 
 .pillar-index {

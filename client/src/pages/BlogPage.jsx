@@ -102,15 +102,18 @@ export default function BlogPage() {
             </div>
           ) : (
             <div className="grid-3">
-              {blogs.map((post) => (
-                <article key={post.id} className="service-card blog-card">
-                  <Link to={`/blog/${post.slug}`} className="service-card-img">
+              {blogs.map((post, idx) => (
+                <article
+                  key={post.id}
+                  className={`magazine-card reveal delay-${(idx % 3) + 1}`}
+                >
+                  <Link to={`/blog/${post.slug}`} className="magazine-card-img">
                     <img src={post.image} alt={post.title} loading="lazy" />
                     <span className="product-category-pill">
                       {post.category}
                     </span>
                   </Link>
-                  <div className="service-card-body">
+                  <div className="magazine-card-body">
                     <div className="project-meta">
                       <span>
                         <MapPin size={14} /> {post.locationTag}
@@ -123,7 +126,10 @@ export default function BlogPage() {
                       <h3>{post.title}</h3>
                     </Link>
                     <p>{post.excerpt}</p>
-                    <Link to={`/blog/${post.slug}`} className="text-link">
+                    <Link
+                      to={`/blog/${post.slug}`}
+                      className="text-link animated-link"
+                    >
                       Read Full Guide <ArrowRight size={15} />
                     </Link>
                   </div>

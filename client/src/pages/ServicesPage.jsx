@@ -43,22 +43,25 @@ export default function ServicesPage() {
             </div>
           ) : (
             <div className="grid-3">
-              {services.map((svc) => (
-                <article key={svc.slug} className="service-card">
-                  <div className="service-card-img">
-                    <img src={svc.image} alt={svc.title} />
+              {services.map((svc, idx) => (
+                <article
+                  key={svc.slug}
+                  className={`service-feature-card reveal delay-${(idx % 3) + 1}`}
+                >
+                  <div className="service-feature-img">
+                    <img src={svc.image} alt={svc.title} loading="lazy" />
                     <span className="product-category-pill">
                       {svc.category}
                     </span>
                   </div>
-                  <div className="service-card-body">
+                  <div className="service-feature-body">
                     <h3>{svc.title}</h3>
                     <p>{svc.summary}</p>
                     <Link
                       to={`/services/${svc.slug}`}
-                      className="text-link"
+                      className="text-link animated-link"
                     >
-                      Learn More <ArrowRight size={15} />
+                      Explore Service <ArrowRight size={15} />
                     </Link>
                   </div>
                 </article>

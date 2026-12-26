@@ -14,7 +14,7 @@ export default function ProductCard({ product }) {
   };
 
   return (
-    <article className="product-card">
+    <article className="product-card reveal reveal-scale">
       <Link to={`/products/${product.slug}`} className="product-card-media">
         <img
           src={product.image}
@@ -24,6 +24,7 @@ export default function ProductCard({ product }) {
             e.currentTarget.src = '/images/product-glaze.jpg';
           }}
         />
+        <span className="product-shimmer" aria-hidden="true" />
         <span className="product-category-pill">{product.category}</span>
       </Link>
 

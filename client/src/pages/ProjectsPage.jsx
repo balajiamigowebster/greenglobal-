@@ -56,24 +56,23 @@ export default function ProjectsPage() {
             </div>
           ) : (
             <div className="grid-3">
-              {projects.map((proj) => (
-                <article key={proj.id} className="service-card">
-                  <div className="service-card-img">
-                    <img src={proj.image} alt={proj.title} />
-                    <span className="product-category-pill">
-                      {proj.category}
-                    </span>
-                  </div>
-                  <div className="service-card-body">
-                    <h3>{proj.title}</h3>
-                    <div className="project-meta">
+              {projects.map((proj, idx) => (
+                <article
+                  key={proj.id}
+                  className={`project-immersive-card reveal reveal-scale delay-${(idx % 3) + 1}`}
+                >
+                  <img src={proj.image} alt={proj.title} loading="lazy" />
+                  <span className="product-category-pill">{proj.category}</span>
+                  <div className="project-immersive-overlay">
+                    <div className="project-immersive-meta">
                       <span>
-                        <MapPin size={14} /> {proj.location}
+                        <MapPin size={13} /> {proj.location}
                       </span>
                       <span>
-                        <Maximize2 size={14} /> {proj.area}
+                        <Maximize2 size={13} /> {proj.area}
                       </span>
                     </div>
+                    <h3>{proj.title}</h3>
                     <p>{proj.summary}</p>
                   </div>
                 </article>

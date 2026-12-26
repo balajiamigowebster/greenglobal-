@@ -704,3 +704,237 @@
   font-size: 1.45rem;
   margin-bottom: 24px;
 }
+
+/* =========================================================
+   DISTINCT CARD TYPES & MOTION VARIANTS
+   ========================================================= */
+
+/* Card Type 2: Architectural Service Feature Card (Bottom Bar Sweep + Arrow Slide) */
+.service-feature-card {
+  position: relative;
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease;
+}
+
+.service-feature-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-gold));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.service-feature-card:hover {
+  transform: translateY(-7px);
+  box-shadow: var(--shadow-lg);
+}
+
+.service-feature-card:hover::after {
+  transform: scaleX(1);
+}
+
+.service-feature-img {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+.service-feature-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.service-feature-card:hover .service-feature-img img {
+  transform: scale(1.08);
+}
+
+.service-feature-body {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.service-feature-body h3 {
+  font-size: 1.24rem;
+  margin-bottom: 10px;
+}
+
+.service-feature-body p {
+  font-size: 0.9rem;
+  color: var(--color-muted);
+  margin-bottom: 18px;
+}
+
+.animated-link svg {
+  transition: transform 0.28s ease;
+}
+
+.animated-link:hover svg,
+.service-feature-card:hover .animated-link svg,
+.magazine-card:hover .animated-link svg {
+  transform: translateX(6px);
+}
+
+/* Card Type 3: Full-Bleed Immersive Project Gallery Card (Hover Glide Overlay) */
+.project-immersive-card {
+  position: relative;
+  height: 390px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  cursor: pointer;
+}
+
+.project-immersive-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.project-immersive-card:hover img {
+  transform: scale(1.1);
+}
+
+.project-immersive-overlay {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 28px 24px 24px;
+  background: linear-gradient(
+    to top,
+    rgba(9, 28, 18, 0.96) 0%,
+    rgba(9, 28, 18, 0.78) 65%,
+    transparent 100%
+  );
+  color: var(--color-white);
+  transform: translateY(34px);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.project-immersive-card:hover .project-immersive-overlay {
+  transform: translateY(0);
+}
+
+.project-immersive-meta {
+  display: flex;
+  gap: 14px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #f4d896;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.project-immersive-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.project-immersive-overlay h3 {
+  color: var(--color-white);
+  font-size: 1.24rem;
+  margin-bottom: 8px;
+}
+
+.project-immersive-overlay p {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.82);
+  opacity: 0.85;
+  transition: opacity 0.35s ease;
+}
+
+.project-immersive-card:hover .project-immersive-overlay p {
+  opacity: 1;
+}
+
+/* Card Type 4: Editorial Magazine Blog Card (Growing Left Accent + Tilt Zoom) */
+.magazine-card {
+  position: relative;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease, background-color 0.35s ease;
+}
+
+.magazine-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 4px;
+  background: var(--color-primary);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 2;
+}
+
+.magazine-card:hover {
+  transform: translateY(-6px);
+  background: var(--color-white);
+  box-shadow: var(--shadow-lg);
+}
+
+.magazine-card:hover::before {
+  transform: scaleY(1);
+}
+
+.magazine-card-img {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+.magazine-card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.magazine-card:hover .magazine-card-img img {
+  transform: scale(1.07) rotate(0.7deg);
+}
+
+.magazine-card-body {
+  padding: 22px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.magazine-card-body h3 {
+  font-size: 1.16rem;
+  margin-bottom: 10px;
+  transition: color var(--transition);
+}
+
+.magazine-card:hover .magazine-card-body h3 {
+  color: var(--color-primary);
+}
+
+.magazine-card-body p {
+  font-size: 0.88rem;
+  color: var(--color-muted);
+  margin-bottom: 16px;
+}

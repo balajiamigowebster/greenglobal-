@@ -110,10 +110,14 @@ export default function HomePage() {
       <section className="specialty-ribbon">
         <div className="container">
           <div className="specialty-grid">
-            {QUICK_SPECIALTIES.map((item) => {
+            {QUICK_SPECIALTIES.map((item, idx) => {
               const Icon = item.icon;
               return (
-                <Link key={item.title} to={item.to} className="specialty-tile">
+                <Link
+                  key={item.title}
+                  to={item.to}
+                  className={`specialty-tile reveal delay-${(idx % 6) + 1}`}
+                >
                   <span className="specialty-icon">
                     <Icon size={20} />
                   </span>
@@ -167,7 +171,7 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="editorial-collage">
+          <div className="editorial-collage reveal reveal-right">
             <div className="collage-primary">
               <img
                 src="/images/garden-service-1.jpg"
@@ -180,7 +184,7 @@ export default function HomePage() {
                 alt="Outdoor tropical planting and walkway design"
               />
             </div>
-            <div className="collage-seal">
+            <div className="collage-seal float-slow">
               <strong>Est. 2021</strong>
               <span>Turnkey Garden Specialists</span>
             </div>
@@ -286,7 +290,10 @@ export default function HomePage() {
             {pillars.map((pillar, index) => {
               const Icon = PILLAR_ICONS[pillar.id] || Leaf;
               return (
-                <div key={pillar.id} className="pillar-card">
+                <div
+                  key={pillar.id}
+                  className={`pillar-card reveal delay-${(index % 5) + 1}`}
+                >
                   <div className="pillar-top-row">
                     <div className="pillar-icon">
                       <Icon size={22} />
@@ -327,15 +334,18 @@ export default function HomePage() {
             </div>
 
             <div className="grid-3">
-              {blogs.map((post) => (
-                <article key={post.id} className="service-card">
-                  <Link to={`/blog/${post.slug}`} className="service-card-img">
+              {blogs.map((post, idx) => (
+                <article
+                  key={post.id}
+                  className={`magazine-card reveal delay-${(idx % 3) + 1}`}
+                >
+                  <Link to={`/blog/${post.slug}`} className="magazine-card-img">
                     <img src={post.image} alt={post.title} loading="lazy" />
                     <span className="product-category-pill">
                       {post.category}
                     </span>
                   </Link>
-                  <div className="service-card-body">
+                  <div className="magazine-card-body">
                     <div className="project-meta">
                       <span>
                         <MapPin size={14} /> {post.locationTag}

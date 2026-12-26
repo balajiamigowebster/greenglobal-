@@ -5,6 +5,7 @@ import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
 import ScrollToTop from './components/common/ScrollToTop';
 import WhatsAppButton from './components/common/WhatsAppButton';
+import useScrollReveal from './hooks/useScrollReveal';
 import HomePage from './pages/HomePage';
 import ProductsPage from './pages/ProductsPage';
 import ProductDetailPage from './pages/ProductDetailPage';
@@ -19,6 +20,7 @@ import BlogDetailPage from './pages/BlogDetailPage';
 
 function AppShell() {
   const { toast } = useCart();
+  useScrollReveal();
 
   return (
     <>
